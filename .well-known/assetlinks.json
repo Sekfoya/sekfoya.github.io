@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.badkeystudio.neoncore.demo",
+    "sha256_cert_fingerprints": ["04:F8:40:9D:3E:10:0B:9D:C5:70:5D:C5:C9:18:A4:73:CC:C5:72:77:EA:20:61:B4:BE:2F:72:5A:1C:AE:B7:28"]
+  }
+}]
