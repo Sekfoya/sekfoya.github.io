@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>diag</title>
+<style>body{background:#0b1622;color:#e2e8f0;font:28px monospace;padding:30px;white-space:pre-wrap}button{font:32px sans-serif;padding:20px 40px;margin:10px 0}</style></head><body>
+<div id="o">start...</div><button id="b1">TEST: requestSession immersive-vr</button><br><button id="b2">TEST: requestSession immersive-ar</button>
+<script>
+const o=document.getElementById('o');const L=[];const log=s=>{L.push(s);o.textContent=L.join('\n')};
+window.onerror=(m,u,l)=>log('JS ERROR: '+m+' @'+l);
+log('DIAG v1');log('UA: '+navigator.userAgent);log('referrer: '+document.referrer);
+log('display-mode: '+['fullscreen','standalone','minimal-ui','browser'].filter(m=>matchMedia('(display-mode:'+m+')').matches).join(','));
+log('navigator.xr: '+!!navigator.xr);log('offerSession: '+!!(navigator.xr&&navigator.xr.offerSession));
+log('secure: '+isSecureContext+'  window '+innerWidth+'x'+innerHeight);
+if(navigator.xr){navigator.xr.isSessionSupported('immersive-vr').then(v=>log('immersive-vr supported: '+v)).catch(e=>log('vr err '+e));
+navigator.xr.isSessionSupported('immersive-ar').then(v=>log('immersive-ar supported: '+v)).catch(e=>log('ar err '+e));}
+for(const [id,m] of [['b1','immersive-vr'],['b2','immersive-ar']])document.getElementById(id).onclick=async()=>{try{const s=await navigator.xr.requestSession(m,{optionalFeatures:['local-floor']});log(m+' SESSION OK');setTimeout(()=>s.end(),3000)}catch(e){log(m+' FAIL: '+e.name+' '+e.message)}};
+</script></body></html>
