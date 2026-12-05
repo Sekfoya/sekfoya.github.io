@@ -2054,6 +2054,26 @@
         vrBtn.textContent = '🥽 WEJDŹ DO VR (META QUEST 3S)';
         document.body.appendChild(vrBtn);
 
+        // ---------- Auto-start VR w zainstalowanej aplikacji (Meta Quest PWA/TWA) ----------
+        // Meta wymaga, by immersyjne PWA same wywołały requestSession zaraz po załadowaniu
+        // (kliknięcie ikony aplikacji liczy się jako gest użytkownika). W zwykłej przeglądarce
+        // zostaje przycisk WEJDŹ DO VR.
+        const launchedAsApp = document.referrer.startsWith('android-app://') || typeof window.getDigitalGoodsService === 'function';
+        if (launchedAsApp && navigator.xr) {
+            const autoEnterVR = async () => {
+                if (renderer.xr.isPresenting) return;
+                try {
+                    const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking', 'layers'] });
+                    await renderer.xr.setSession(session);
+                    console.log('[NeonCore] auto VR: sesja uruchomiona');
+                } catch (err) {
+                    console.warn('[NeonCore] auto VR nieudane:', err && err.name, err && err.message);
+                }
+            };
+            if (document.readyState === 'complete') autoEnterVR();
+            else window.addEventListener('load', autoEnterVR, { once: true });
+        }
+
         // ---------- Mixed Reality (passthrough): osobna sesja immersive-ar ----------
         const mrState = { active: false };
         const mrBtn = document.createElement('button');
